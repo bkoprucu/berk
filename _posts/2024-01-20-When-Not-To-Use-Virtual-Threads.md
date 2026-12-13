@@ -43,6 +43,13 @@ Here we see T1 is used as a carrier thread (a platform thread in schedulers pool
 5. When VT3 is finished, carrier thread T1 becomes available. VT1 gets scheduled to run on T1. 
 
 
+#### Multiple carrier threads and work stealing
+
+In practice, the runtime uses multiple carrier threads (by default, one carrier thread per logical CPU core), each having its own task queue.
+
+An idle carrier thread can "steal" a waiting virtual thread from another carrier threads queue and execute it.
+
+
 ## The culprit: Delayed execution with CPU intensive operations
 
 The scheduler does not have a control over when a virtual thread will be scheduled or how much CPU time it will get. Scheduling only occurs when a running virtual thread gets blocked or finished. Therefore, the waiting time for the virtual threads in the queue can be long and unpredictable.
